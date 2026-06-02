@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  thymeleaf:
+    cache: false
+
+saml:
+  idp:
+    default-issuer: https://idp.example.com/
+    assertion-expiration-minutes: 5
+    default-audience: Audience
+    default-recipient: Recipient
+    keystore:
+      path: classpath:keys/idp-signing.p12
+      password: changeit
+      alias: idp-signing
+    metadata:
+      # entityId defaults to default-issuer when blank
+      entity-id: https://idp.example.com/
+      # Publish a SingleSignOnService endpoint (leave blank to omit)
+      sso-location:

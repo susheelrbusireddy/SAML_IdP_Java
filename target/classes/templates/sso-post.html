@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Posting SAML Response…</title>
+</head>
+<body onload="document.forms.frmIdPLauncher.submit();">
+<form id="frmIdPLauncher" name="frmIdPLauncher" method="post" th:action="${acsUrl}">
+    <input type="hidden" name="SAMLResponse" th:value="${samlResponse}"/>
+    <input type="hidden" name="RelayState" th:value="${relayState}"/>
+    <noscript>
+        <p>JavaScript is required for automatic POST. Click the button to continue.</p>
+        <button type="submit">Continue to Service Provider</button>
+    </noscript>
+</form>
+</body>
+</html>

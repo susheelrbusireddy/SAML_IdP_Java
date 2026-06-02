@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>SAML Identity Provider SSO Launcher</title>
+    <link rel="stylesheet" th:href="@{/css/idp.css}"/>
+</head>
+<body>
+<main class="container">
+    <h1>SAML Identity Provider SSO Launcher</h1>
+    <p class="subtitle">
+        IdP-initiated SAML 2.0 HTTP POST (reference:
+        <a href="https://github.com/covermymeds/saml-http-post-reference/tree/master/CMMSAMLIdentityProvider"
+           target="_blank" rel="noopener">CoverMyMeds sample</a>)
+    </p>
+
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <form th:action="@{/IdPLauncher}" th:object="${form}" method="post" class="panel">
+        <h2>SSO configuration</h2>
+        <div class="field">
+            <label for="issuer">Issuer</label>
+            <input id="issuer" type="text" th:field="*{issuer}"/>
+        </div>
+        <div class="field">
+            <label for="serviceProviderUrl">Service Provider URL (ACS)</label>
+            <input id="serviceProviderUrl" type="url" th:field="*{serviceProviderUrl}" required
+                   placeholder="https://sp.example.com/saml/acs"/>
+        </div>
+        <div class="field">
+            <label for="target">Target (RelayState)</label>
+            <input id="target" type="text" th:field="*{target}"/>
+        </div>
+        <div class="field">
+            <label for="nameId">Name ID</label>
+            <input id="nameId" type="text" th:field="*{nameId}"/>
+        </div>
+        <div class="field-row">
+            <div class="field">
+                <label for="audience">Audience</label>
+                <input id="audience" type="text" th:field="*{audience}"/>
+            </div>
+            <div class="field">
+                <label for="recipient">Recipient</label>
+                <input id="recipient" type="text" th:field="*{recipient}"/>
+            </div>
+        </div>
+
+        <h2>Test SAML attributes</h2>
+        <div class="samples">
+            <span>Load user:</span>
+            <button th:each="u : ${presetUsers}" type="submit"
+                    formaction="/IdPLauncher/load-sample" formmethod="post"
+                    name="sample" th:value="${u.key}" th:text="${u.value}">User</button>
+            <span>Load group:</span>
+            <button th:each="g : ${presetGroups}" type="submit"
+                    formaction="/IdPLauncher/load-sample" formmethod="post"
+                    name="sample" th:value="${g.key}" th:text="${g.value}">Group</button>
+        </div>
+
+        <table class="attrs">
+            <thead>
+            <tr>
+                <th>Attribute name</th>
+                <th>Value</th>
+                <th>Submit null</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="attr, stat : *{attributes}">
+                <td>
+                    <input type="hidden" th:field="*{attributes[__${stat.index}__].name}"/>
+                    <span th:text="*{attributes[__${stat.index}__].name}">Name</span>
+                </td>
+                <td>
+                    <input type="text" th:field="*{attributes[__${stat.index}__].value}"/>
+                </td>
+                <td class="center">
+                    <input type="checkbox" th:field="*{attributes[__${stat.index}__].submitNull}"/>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <button type="submit" class="primary">Launch SSO</button>
+    </form>
+</main>
+</body>
+</html>

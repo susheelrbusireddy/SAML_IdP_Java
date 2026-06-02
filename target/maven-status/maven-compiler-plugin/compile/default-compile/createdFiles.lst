@@ -1,0 +1,16 @@
+com/saml/idp/saml/OpenSamlBootstrap.class
+com/saml/idp/web/MetadataController.class
+com/saml/idp/config/SamlIdpProperties$Metadata.class
+com/saml/idp/config/SamlIdpConfiguration.class
+com/saml/idp/SamlIdpApplication.class
+com/saml/idp/web/SsoLaunchRequest.class
+com/saml/idp/config/SamlIdpProperties$Keystore.class
+com/saml/idp/saml/OpenSamlUtils.class
+com/saml/idp/saml/IdpMetadataFactory.class
+com/saml/idp/config/SamlIdpProperties.class
+com/saml/idp/web/SsoLaunchRequest$AttributeEntry.class
+com/saml/idp/web/IdpLauncherController.class
+com/saml/idp/saml/SigningCredentialService$ResourceLoader.class
+com/saml/idp/web/SampleData.class
+com/saml/idp/saml/SamlResponseFactory.class
+com/saml/idp/saml/SigningCredentialService.class
